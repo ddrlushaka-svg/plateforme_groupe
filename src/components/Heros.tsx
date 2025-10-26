@@ -1,0 +1,143 @@
+import React, { useState } from 'react';
+import { Star, Users, BookOpen, X } from 'lucide-react';
+import didier from './image/didier.jpeg';
+
+
+const Hero = () => {
+  const [showForm, setShowForm] = useState(false);
+
+  return (
+    <section className="relative py-20 overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          {/* Left Content */}
+          <div className="space-y-8">
+            <div className="space-y-6 text-center lg:text-left">
+              <h1 className="text-4xl font-bold leading-tight text-gray-900 lg:text-6xl">
+                Apprenez avec les
+                <span className="text-blue-600"> meilleurs experts</span>
+              </h1>
+              <p className="text-xl leading-relaxed text-gray-600">
+                Développez vos compétences avec plus de 10,000 cours en ligne dispensés par des instructeurs certifiés du monde entier.
+              </p>
+
+             
+            </div>
+
+            {/* Stats */}
+            <div className="flex items-center justify-center pt-6 space-x-8 lg:justify-start">
+              <div className="flex items-center space-x-2">
+                <Users className="w-5 h-5 text-blue-600" />
+                <span className="text-gray-600">50,000+ étudiants</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <BookOpen className="w-5 h-5 text-green-600" />
+                <span className="text-gray-600">10,000+ cours</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Star className="w-5 h-5 text-yellow-400 fill-current" />
+                <span className="text-gray-600">4.8/5 étoiles</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Content - Image */}
+          <div className="relative">
+            <div className="p-8 transition-transform duration-300 transform bg-white shadow-2xl rounded-2xl rotate-3 hover:rotate-0">
+              <img src={didier} alt="Étudiant en ligne" className="object-cover w-full rounded-lg h-80" />
+              <div className="absolute px-4 py-2 font-semibold text-white bg-orange-400 rounded-full shadow-lg -top-4 -right-4">
+                Nouveau !
+              </div>
+            </div>
+
+            {/* Floating Cards */}
+            <div className="absolute p-4 bg-white rounded-lg shadow-lg -bottom-4 -left-4 animate-pulse">
+              <div className="flex items-center space-x-3">
+                <div className="flex items-center justify-center w-10 h-10 bg-green-100 rounded-full">
+                  <BookOpen className="w-5 h-5 text-green-600" />
+                </div>
+                <div>
+                  <p className="font-semibold text-gray-900">12 nouveaux cours</p>
+                  <p className="text-sm text-gray-500">Cette semaine</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="absolute p-4 text-white bg-blue-600 rounded-lg shadow-lg -top-4 -left-8 animate-bounce">
+              <div className="flex items-center space-x-2">
+                <Star className="w-4 h-4 fill-current" />
+                <span className="font-semibold">4.9★</span>
+              </div>
+              <p className="text-sm opacity-90">Excellente qualité</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Popup Formulaire d'inscription */}
+      {showForm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="relative w-full max-w-md p-8 bg-white rounded-lg shadow-2xl">
+            <button
+              onClick={() => setShowForm(false)}
+              className="absolute text-gray-500 top-3 right-3 hover:text-gray-800"
+            >
+              <X className="w-6 h-6" />
+            </button>
+
+            <h2 className="mb-6 text-2xl font-bold text-center text-gray-900">
+              Créez votre compte
+            </h2>
+
+            <form className="space-y-4">
+              <div>
+                <label className="block mb-1 text-gray-700">Nom complet</label>
+                <input
+                  type="text"
+                  placeholder="Entrez votre nom"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block mb-1 text-gray-700">Adresse e-mail</label>
+                <input
+                  type="email"
+                  placeholder="Entrez votre email"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block mb-1 text-gray-700">Créer un mot de passe</label>
+                <input
+                  type="password"
+                  placeholder="Mot de passe"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block mb-1 text-gray-700">Confirmer le mot de passe</label>
+                <input
+                  type="password"
+                  placeholder="Confirmez le mot de passe"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3 font-semibold text-white transition-all duration-200 bg-blue-600 rounded-md hover:bg-blue-700"
+              >
+                S’inscrire
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default Hero;

@@ -1,0 +1,3 @@
+
+Par défaut, ce modèle prend en charge la syntaxe JSX avec les classes Tailwind CSS, les hooks React, et la bibliothèque Lucide React pour les icônes.
+N’installe pas d’autres bibliothèques pour les thèmes, les icônes ou l’interface utilisateur, sauf si cela est absolument nécessaire ou demandé.
