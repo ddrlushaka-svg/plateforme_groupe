@@ -96,7 +96,7 @@ const MonApprentissage = () => {
                   onClick={() => setSelectedVideo(course.videoUrl)}
                   className="w-full py-2 mt-2 font-semibold text-white transition-all bg-blue-600 rounded-lg hover:bg-blue-700"
                 >
-                  Voir le cours
+                  Lecture
                 </button>
               </div>
             </div>

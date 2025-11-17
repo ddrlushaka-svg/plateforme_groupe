@@ -1,11 +1,16 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import didier1 from "./image/equipe.jpeg";
+import didier2 from "./image/equipe1.jpeg";
+import didier3 from "./image/equipe2.jpeg";
 import beni from "./image/beni.jpeg";
 import didier from "./image/didier.jpeg";
 import lucie from "./image/lucie.jpeg";
 import glody from "./image/glody.jpeg";
+
 import {
   Target,
   Eye,
+  BookOpen,
   Users,
   Award,
   Heart,
@@ -17,6 +22,7 @@ import {
 } from "lucide-react";
 
 const APropos = () => {
+  
   const [showContactModal, setShowContactModal] = useState(false);
   const [formData, setFormData] = useState({
     nom: "",
@@ -24,7 +30,18 @@ const APropos = () => {
     sujet: "",
     message: "",
   });
+const [message, setMessage] = useState("");
+const [currentImage, setCurrentImage] = useState(0);
 
+const images = [didier1, didier2, didier3];
+
+  // 🕒 Changement d'image toutes les 5 secondes
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % images.length);
+    }, 5000); // toutes les 5 secondes
+    return () => clearInterval(interval);
+  }, []);
   const values = [
     {
       icon: Target,
@@ -99,12 +116,12 @@ const APropos = () => {
     <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 bg-gradient-to-br from-blue-50 to-indigo-100">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 text-center">
+        <div className="px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
           <h1 className="text-4xl font-bold leading-tight text-gray-900 lg:text-6xl">
             À propos de <span className="text-blue-600">Groupe Mazenod</span>
           </h1>
           <p className="max-w-3xl mx-auto mt-6 text-xl leading-relaxed text-gray-600">
-            Depuis 2020, nous révolutionnons l'apprentissage en ligne en
+            Depuis 2025, nous révolutionnons l'apprentissage en ligne en
             offrant des formations de qualité supérieure accessibles à tous,
             partout dans le monde.
           </p>
@@ -113,7 +130,7 @@ const APropos = () => {
 
       {/* Mission & Vision */}
       <section className="py-20 bg-white">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 grid gap-16 lg:grid-cols-2 items-center">
+        <div className="grid items-center gap-16 px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 lg:grid-cols-2">
           <div className="space-y-8">
             <div className="space-y-4">
               <div className="flex items-center space-x-3">
@@ -146,11 +163,20 @@ const APropos = () => {
           </div>
 
           <div className="relative">
-            <img
-              src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=600"
-              alt="Équipe de travail"
-              className="object-cover w-full shadow-xl h-96 rounded-2xl"
-            />
+             <div className="relative w-full overflow-hidden rounded-lg h-80">
+                {images.map((img, i) => (
+                  <img
+                    key={i}
+                    src={img}
+                    alt={`Slide ${i + 1}`}
+                    className={`absolute top-0 left-0 w-full h-80 object-cover rounded-lg transition-transform duration-[1000ms] ease-in-out ${
+                      i === currentImage
+                        ? "translate-x-0 opacity-100 z-10"
+                        : "translate-x-full opacity-0 z-0"
+                    }`}
+                  />
+                ))}
+              </div>
             <div className="absolute p-6 text-white bg-blue-600 shadow-lg -bottom-6 -left-6 rounded-xl">
               <p className="text-2xl font-bold text-center">4.8★</p>
               <p className="text-sm text-center opacity-90">Note moyenne</p>
@@ -161,7 +187,7 @@ const APropos = () => {
 
       {/* Values Section */}
       <section className="py-20 bg-gray-50">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 text-center">
+        <div className="px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
           <h2 className="mb-4 text-4xl font-bold text-gray-900">Nos Valeurs</h2>
           <p className="max-w-3xl mx-auto mb-16 text-xl text-gray-600">
             Ces principes guident chacune de nos actions et définissent notre
@@ -191,11 +217,11 @@ const APropos = () => {
 
       {/* Stats Section */}
       <section className="py-20 bg-blue-600">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 text-center">
+        <div className="px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
           <h2 className="mb-4 text-4xl font-bold text-white">
             Nos Réalisations
           </h2>
-          <p className="max-w-3xl mx-auto text-xl text-blue-100 mb-16">
+          <p className="max-w-3xl mx-auto mb-16 text-xl text-blue-100">
             Des chiffres qui témoignent de notre impact et de notre engagement.
           </p>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -203,7 +229,7 @@ const APropos = () => {
               const IconComponent = achievement.icon;
               return (
                 <div key={index}>
-                  <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-white bg-opacity-10 rounded-full">
+                  <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-white rounded-full bg-opacity-10">
                     <IconComponent className="w-8 h-8 text-white" />
                   </div>
                   <div className="mb-2 text-4xl font-bold text-white">
@@ -219,7 +245,7 @@ const APropos = () => {
 
       {/* Team Section */}
       <section className="py-20 bg-white">
-        <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 text-center">
+        <div className="px-4 mx-auto text-center max-w-7xl sm:px-6 lg:px-8">
           <h2 className="mb-4 text-4xl font-bold text-gray-900">
             Notre Équipe
           </h2>
@@ -237,7 +263,7 @@ const APropos = () => {
                     alt={member.name}
                     className="object-cover w-48 h-48 mx-auto transition-transform duration-300 rounded-full shadow-lg group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-blue-600 bg-opacity-0 rounded-full group-hover:bg-opacity-20 transition-all"></div>
+                  <div className="absolute inset-0 transition-all bg-blue-600 bg-opacity-0 rounded-full group-hover:bg-opacity-20"></div>
                 </div>
                 <h3 className="text-xl font-bold text-gray-900">
                   {member.name}
@@ -253,19 +279,19 @@ const APropos = () => {
       </section>
 
       {/* ✅ CTA Section - Rejoignez notre communauté */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-indigo-700 text-center">
+      <section className="py-20 text-center bg-gradient-to-r from-blue-600 to-indigo-700">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-white mb-6">
+          <h2 className="mb-6 text-4xl font-bold text-white">
             Rejoignez notre communauté d'apprenants
           </h2>
-          <p className="max-w-3xl mx-auto text-xl text-blue-100 mb-10">
+          <p className="max-w-3xl mx-auto mb-10 text-xl text-blue-100">
             Commencez votre parcours d'apprentissage dès aujourd'hui et
             découvrez tout ce que vous êtes capable d'accomplir.
           </p>
 
           <button
             onClick={() => setShowContactModal(true)}
-            className="px-8 py-4 font-semibold text-blue-600 bg-white rounded-lg shadow-lg hover:bg-gray-100 transition-all duration-300"
+            className="px-8 py-4 font-semibold text-blue-600 transition-all duration-300 bg-white rounded-lg shadow-lg hover:bg-gray-100"
           >
             <Mail className="inline-block w-5 h-5 mr-2" />
             Nous contacter
@@ -276,7 +302,7 @@ const APropos = () => {
       {/* ✅ Modal Contact */}
       {showContactModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-          <div className="relative w-full max-w-lg p-8 bg-white rounded-2xl shadow-xl">
+          <div className="relative w-full max-w-lg p-8 bg-white shadow-xl rounded-2xl">
             <button
               onClick={() => setShowContactModal(false)}
               className="absolute text-gray-500 top-4 right-4 hover:text-gray-700"
@@ -330,7 +356,7 @@ const APropos = () => {
 
               <button
                 type="submit"
-                className="w-full py-3 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-all"
+                className="w-full py-3 text-white transition-all bg-blue-600 rounded-lg hover:bg-blue-700"
               >
                 Envoyer le message
               </button>

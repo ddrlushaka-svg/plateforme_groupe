@@ -49,7 +49,7 @@ const PaymentMobile = ({ amount, reference, courseTitle }: { amount: number, ref
       <button
         type="button"
         onClick={() => setShowForm(true)}
-        className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors flex items-center justify-center space-x-2 w-full text-lg"
+        className="flex items-center justify-center w-full px-6 py-3 space-x-2 text-lg font-semibold text-white transition-colors bg-green-600 rounded-lg hover:bg-green-700"
       >
         <Smartphone className="w-5 h-5" />
         <span>Acheter - {amount.toLocaleString()} FC</span>
@@ -58,8 +58,8 @@ const PaymentMobile = ({ amount, reference, courseTitle }: { amount: number, ref
   }
 
   return (
-    <div className="bg-gray-50 p-6 rounded-lg space-y-4">
-      <h4 className="font-semibold text-gray-800 text-lg">Paiement Mobile</h4>
+    <div className="p-6 space-y-4 rounded-lg bg-gray-50">
+      <h4 className="text-lg font-semibold text-gray-800">Paiement Mobile</h4>
       <p className="text-sm text-gray-600">{courseTitle}</p>
       <p className="text-xl font-bold text-green-600">{amount.toLocaleString()} FC</p>
 
@@ -112,7 +112,7 @@ const PaymentMobile = ({ amount, reference, courseTitle }: { amount: number, ref
           type="button"
           onClick={handlePayment}
           disabled={loading}
-          className="flex-1 bg-blue-600 text-white py-2 px-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50"
+          className="flex-1 px-4 py-2 font-semibold text-white transition-colors bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50"
         >
           {loading ? 'Traitement...' : 'Confirmer le paiement'}
         </button>
@@ -122,7 +122,7 @@ const PaymentMobile = ({ amount, reference, courseTitle }: { amount: number, ref
             setShowForm(false);
             setMessage(null);
           }}
-          className="flex-1 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg font-semibold hover:bg-gray-400 transition-colors"
+          className="flex-1 px-4 py-2 font-semibold text-gray-700 transition-colors bg-gray-300 rounded-lg hover:bg-gray-400"
           disabled={loading}
         >
           Annuler
@@ -250,45 +250,45 @@ const PopularCourses = () => {
 
   return (
     <section className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">
+      <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <div className="mb-16 text-center">
+          <h2 className="mb-4 text-4xl font-bold text-gray-900">
             Cours les plus populaires
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <p className="max-w-3xl mx-auto text-xl text-gray-600">
             Découvrez nos formations les plus appréciées par nos étudiants et commencez votre parcours d'apprentissage dès aujourd'hui.
           </p>
         </div>
 
         {/* Grille des cours */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {courses.map((course) => (
             <div
               key={course.id}
-              className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 group"
+              className="overflow-hidden transition-all duration-300 transform bg-white shadow-lg rounded-xl hover:shadow-2xl hover:-translate-y-2 group"
             >
               <div className="relative">
                 <img
                   src={course.image}
                   alt={course.title}
-                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="object-cover w-full h-48 transition-transform duration-300 group-hover:scale-105"
                 />
                 {course.bestseller && (
-                  <div className="absolute top-4 left-4 bg-orange-400 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                  <div className="absolute px-3 py-1 text-sm font-semibold text-white bg-orange-400 rounded-full top-4 left-4">
                     Bestseller
                   </div>
                 )}
-                <div className="absolute top-4 right-4 bg-black bg-opacity-50 text-white px-2 py-1 rounded text-sm">
+                <div className="absolute px-2 py-1 text-sm text-white bg-black bg-opacity-50 rounded top-4 right-4">
                   {course.level}
                 </div>
               </div>
 
               <div className="p-6">
-                <h3 className="font-bold text-lg text-gray-900 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors">
+                <h3 className="mb-2 text-lg font-bold text-gray-900 transition-colors line-clamp-2 group-hover:text-blue-600">
                   {course.title}
                 </h3>
                 
-                <p className="text-gray-600 mb-3">{course.instructor}</p>
+                <p className="mb-3 text-gray-600">{course.instructor}</p>
 
                 <div className="flex items-center mb-3 space-x-4">
                   <div className="flex items-center space-x-1">
@@ -315,10 +315,10 @@ const PopularCourses = () => {
                   {/* ✅ Bouton modifié */}
                   <button 
                     onClick={() => handleEnrollClick(course)}
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm font-semibold flex items-center space-x-1"
+                    className="flex items-center px-4 py-2 space-x-1 text-sm font-semibold text-white transition-colors bg-blue-600 rounded-lg hover:bg-blue-700"
                   >
                     <Smartphone className="w-4 h-4" />
-                    <span>Acheter le cours</span>
+                    <span>Achat cours</span>
                   </button>
                 </div>
               </div>
@@ -326,8 +326,8 @@ const PopularCourses = () => {
           ))}
         </div>
 
-        <div className="text-center mt-12">
-          <button className="bg-gray-900 text-white px-8 py-3 rounded-lg hover:bg-gray-800 transition-colors font-semibold">
+        <div className="mt-12 text-center">
+          <button className="px-8 py-3 font-semibold text-white transition-colors bg-gray-900 rounded-lg hover:bg-gray-800">
             Voir tous les cours
           </button>
         </div>
@@ -335,29 +335,29 @@ const PopularCourses = () => {
 
       {/* Modal de détail et paiement */}
       {showModal && selectedCourse && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50">
           <div className="bg-white rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
             <div className="flex flex-col lg:flex-row">
               {/* Partie gauche */}
               <div className="flex-1 p-8">
-                <div className="flex justify-between items-start mb-6">
+                <div className="flex items-start justify-between mb-6">
                   <div className="flex-1">
-                    <div className="flex items-center space-x-3 mb-4">
-                      <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                    <div className="flex items-center mb-4 space-x-3">
+                      <span className="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-100 rounded-full">
                         {selectedCourse.level}
                       </span>
                       {selectedCourse.bestseller && (
-                        <span className="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-sm font-bold">
+                        <span className="px-3 py-1 text-sm font-bold text-orange-700 bg-orange-100 rounded-full">
                           ⭐ Bestseller
                         </span>
                       )}
                     </div>
-                    <h2 className="text-3xl font-bold text-gray-900 mb-4">{selectedCourse.title}</h2>
-                    <p className="text-gray-600 mb-4">{selectedCourse.description}</p>
+                    <h2 className="mb-4 text-3xl font-bold text-gray-900">{selectedCourse.title}</h2>
+                    <p className="mb-4 text-gray-600">{selectedCourse.description}</p>
                   </div>
                   <button 
                     onClick={handleCloseModal}
-                    className="text-gray-400 hover:text-gray-600 text-2xl font-bold ml-4 flex-shrink-0"
+                    className="flex-shrink-0 ml-4 text-2xl font-bold text-gray-400 hover:text-gray-600"
                   >
                     <X className="w-6 h-6" />
                   </button>
@@ -367,11 +367,11 @@ const PopularCourses = () => {
                   <img 
                     src={selectedCourse.image} 
                     alt={selectedCourse.title}
-                    className="w-full h-64 object-cover rounded-lg mb-6"
+                    className="object-cover w-full h-64 mb-6 rounded-lg"
                   />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div className="grid grid-cols-1 gap-6 mb-8 md:grid-cols-2">
                   <div className="flex items-center space-x-2 text-gray-700">
                     <Award className="w-5 h-5 text-blue-600" />
                     <span>Par <span className="font-semibold">{selectedCourse.instructor}</span></span>
@@ -392,11 +392,11 @@ const PopularCourses = () => {
                 </div>
 
                 <div className="mb-8">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Ce que vous allez apprendre</h3>
+                  <h3 className="mb-4 text-xl font-bold text-gray-900">Ce que vous allez apprendre</h3>
                   <div className="grid gap-3">
                     {selectedCourse.whatYouWillLearn.map((item, index) => (
                       <div key={index} className="flex items-start space-x-3">
-                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
+                        <div className="flex-shrink-0 w-2 h-2 mt-2 bg-blue-600 rounded-full"></div>
                         <span className="text-gray-700">{item}</span>
                       </div>
                     ))}
@@ -404,12 +404,12 @@ const PopularCourses = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">Compétences acquises</h3>
+                  <h3 className="mb-4 text-xl font-bold text-gray-900">Compétences acquises</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedCourse.skills.map((skill, index) => (
                       <span
                         key={index}
-                        className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium"
+                        className="px-3 py-1 text-sm font-medium text-blue-700 bg-blue-100 rounded-full"
                       >
                         {skill}
                       </span>
@@ -419,18 +419,18 @@ const PopularCourses = () => {
               </div>
 
               {/* Partie droite - Paiement */}
-              <div className="w-full lg:w-96 bg-gray-50 p-8 border-l">
+              <div className="w-full p-8 border-l lg:w-96 bg-gray-50">
                 <div className="lg:sticky lg:top-8">
-                  <div className="bg-white rounded-xl shadow-lg p-6 border">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Acheter ce cours</h3>
+                  <div className="p-6 bg-white border shadow-lg rounded-xl">
+                    <h3 className="mb-6 text-2xl font-bold text-center text-gray-900">Acheter ce cours</h3>
                     
                     <div className="mb-6">
-                      <div className="flex items-center justify-center space-x-3 mb-2">
+                      <div className="flex items-center justify-center mb-2 space-x-3">
                         <span className="text-3xl font-bold text-gray-900">{selectedCourse.price}</span>
                         <span className="text-xl text-gray-500 line-through">{selectedCourse.originalPrice}</span>
                       </div>
                       <div className="text-center">
-                        <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">
+                        <span className="px-3 py-1 text-sm font-medium text-green-700 bg-green-100 rounded-full">
                           -{Math.round(((parseInt(selectedCourse.originalPrice.replace('$', '')) - parseInt(selectedCourse.price.replace('$', ''))) / parseInt(selectedCourse.originalPrice.replace('$', ''))) * 100)}% de réduction
                         </span>
                       </div>
@@ -444,25 +444,25 @@ const PopularCourses = () => {
                       />
                     </div>
 
-                    <div className="space-y-3 text-sm text-gray-600 border-t pt-4">
+                    <div className="pt-4 space-y-3 text-sm text-gray-600 border-t">
                       <div className="flex items-center space-x-3">
-                        <div className="w-2 h-2 bg-green-600 rounded-full flex-shrink-0"></div>
+                        <div className="flex-shrink-0 w-2 h-2 bg-green-600 rounded-full"></div>
                         <span>Accès à vie au cours</span>
                       </div>
                       <div className="flex items-center space-x-3">
-                        <div className="w-2 h-2 bg-green-600 rounded-full flex-shrink-0"></div>
+                        <div className="flex-shrink-0 w-2 h-2 bg-green-600 rounded-full"></div>
                         <span>Certificat de fin de formation</span>
                       </div>
                       <div className="flex items-center space-x-3">
-                        <div className="w-2 h-2 bg-green-600 rounded-full flex-shrink-0"></div>
+                        <div className="flex-shrink-0 w-2 h-2 bg-green-600 rounded-full"></div>
                         <span>Support instructeur</span>
                       </div>
                       <div className="flex items-center space-x-3">
-                        <div className="w-2 h-2 bg-green-600 rounded-full flex-shrink-0"></div>
+                        <div className="flex-shrink-0 w-2 h-2 bg-green-600 rounded-full"></div>
                         <span>Ressources téléchargeables</span>
                       </div>
                       <div className="flex items-center space-x-3">
-                        <div className="w-2 h-2 bg-green-600 rounded-full flex-shrink-0"></div>
+                        <div className="flex-shrink-0 w-2 h-2 bg-green-600 rounded-full"></div>
                         <span>Accès mobile et desktop</span>
                       </div>
                     </div>

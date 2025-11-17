@@ -1,16 +1,42 @@
-import React, { useState } from 'react';
-import { Star, Users, BookOpen, X } from 'lucide-react';
-import didier from './image/didier.jpeg';
+import React, { useState, useEffect } from "react";
+import { Star, Users, BookOpen, X } from "lucide-react";
+import didier1 from "./image/didier.jpeg";
+import didier2 from "./image/glo.jpeg";
+import didier3 from "./image/lucie.jpeg";
+
+
+
 
 
 const Hero = () => {
   const [showForm, setShowForm] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+  const [message, setMessage] = useState("");
+  const [currentImage, setCurrentImage] = useState(0);
+
+  const images = [didier1, didier2, didier3];
+
+  // 🕒 Changement d'image toutes les 5 secondes
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % images.length);
+    }, 5000); // toutes les 5 secondes
+    return () => clearInterval(interval);
+  }, []);
+
+
+
 
   return (
     <section className="relative py-20 overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-100">
       <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          {/* Left Content */}
+          {/* --- Colonne gauche --- */}
           <div className="space-y-8">
             <div className="space-y-6 text-center lg:text-left">
               <h1 className="text-4xl font-bold leading-tight text-gray-900 lg:text-6xl">
@@ -18,10 +44,10 @@ const Hero = () => {
                 <span className="text-blue-600"> meilleurs experts</span>
               </h1>
               <p className="text-xl leading-relaxed text-gray-600">
-                Développez vos compétences avec plus de 10,000 cours en ligne dispensés par des instructeurs certifiés du monde entier.
+                Développez vos compétences avec plus de 10,000 cours en ligne
+                dispensés par des instructeurs certifiés du monde entier.
               </p>
 
-              {/* Bouton principal */}
               <div className="flex justify-center pt-4 lg:justify-start">
                 <button
                   onClick={() => setShowForm(true)}
@@ -32,7 +58,7 @@ const Hero = () => {
               </div>
             </div>
 
-            {/* Stats */}
+            {/* --- Statistiques --- */}
             <div className="flex items-center justify-center pt-6 space-x-8 lg:justify-start">
               <div className="flex items-center space-x-2">
                 <Users className="w-5 h-5 text-blue-600" />
@@ -49,16 +75,30 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Right Content - Image */}
+          {/* --- Colonne droite : image avec diaporama fluide --- */}
           <div className="relative">
-            <div className="p-8 transition-transform duration-300 transform bg-white shadow-2xl rounded-2xl rotate-3 hover:rotate-0">
-              <img src={didier} alt="Étudiant en ligne" className="object-cover w-full rounded-lg h-80" />
+            <div className="p-8 overflow-hidden bg-white shadow-2xl rounded-2xl">
+              <div className="relative w-full overflow-hidden rounded-lg h-80">
+                {images.map((img, i) => (
+                  <img
+                    key={i}
+                    src={img}
+                    alt={`Slide ${i + 1}`}
+                    className={`absolute top-0 left-0 w-full h-80 object-cover rounded-lg transition-transform duration-[1000ms] ease-in-out ${
+                      i === currentImage
+                        ? "translate-x-0 opacity-100 z-10"
+                        : "translate-x-full opacity-0 z-0"
+                    }`}
+                  />
+                ))}
+              </div>
+
               <div className="absolute px-4 py-2 font-semibold text-white bg-orange-400 rounded-full shadow-lg -top-4 -right-4">
                 Nouveau !
               </div>
             </div>
 
-            {/* Floating Cards */}
+            {/* --- Éléments décoratifs --- */}
             <div className="absolute p-4 bg-white rounded-lg shadow-lg -bottom-4 -left-4 animate-pulse">
               <div className="flex items-center space-x-3">
                 <div className="flex items-center justify-center w-10 h-10 bg-green-100 rounded-full">
@@ -82,7 +122,7 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Popup Formulaire d'inscription */}
+      {/* --- Formulaire modal --- */}
       {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
           <div className="relative w-full max-w-md p-8 bg-white rounded-lg shadow-2xl">
@@ -97,42 +137,30 @@ const Hero = () => {
               Créez votre compte
             </h2>
 
-            <form className="space-y-4">
-              <div>
-                <label className="block mb-1 text-gray-700">Nom complet</label>
-                <input
-                  type="text"
-                  placeholder="Entrez votre nom"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                />
-              </div>
+           <form  className="space-y-4"  method="POST"
+action="http://localhost/exercice/backend/register.php">
+             <div>
+<label className="block mb-1">Nom complet</label>
+<input name="name" type="text" required className="w-full border p-2 rounded" />
+</div>
 
-              <div>
-                <label className="block mb-1 text-gray-700">Adresse e-mail</label>
-                <input
-                  type="email"
-                  placeholder="Entrez votre email"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                />
-              </div>
 
-              <div>
-                <label className="block mb-1 text-gray-700">Créer un mot de passe</label>
-                <input
-                  type="password"
-                  placeholder="Mot de passe"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                />
-              </div>
+<div>
+<label className="block mb-1">E-mail</label>
+<input name="email" type="email" required className="w-full border p-2 rounded" />
+</div>
 
-              <div>
-                <label className="block mb-1 text-gray-700">Confirmer le mot de passe</label>
-                <input
-                  type="password"
-                  placeholder="Confirmez le mot de passe"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                />
-              </div>
+
+<div>
+<label className="block mb-1">Mot de passe</label>
+<input name="password" type="password" required className="w-full border p-2 rounded" />
+</div>
+
+
+<div>
+<label className="block mb-1">Confirmer mot de passe</label>
+<input name="confirmPassword" type="password" required className="w-full border p-2 rounded" />
+</div>
 
               <button
                 type="submit"
@@ -141,6 +169,10 @@ const Hero = () => {
                 S’inscrire
               </button>
             </form>
+
+            {message && (
+              <p className="mt-4 text-sm text-center text-gray-700">{message}</p>
+            )}
           </div>
         </div>
       )}

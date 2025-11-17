@@ -338,10 +338,9 @@ const Instructeurs = () => {
 
                       {/* Action Buttons */}
                       <Link
-  to={`/instructeurs/${instructor.id}`}
-  className="flex-1 px-4 py-2 text-sm font-semibold text-center text-white bg-blue-600 rounded-lg">
-  Voir le profil
-</Link>
+                        to={`/instructeurs/${instructor.id}`}className="flex-1 px-4 py-2 text-sm font-semibold text-center text-white bg-blue-600 rounded-lg">
+                             Voir le profil
+                      </Link>
 
                     </div>
                   </Link>

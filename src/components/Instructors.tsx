@@ -407,12 +407,8 @@ const ExpertInstructors = () => {
                     <h4 className="text-lg font-semibold text-gray-800">{selectedInstructor.topCourse}</h4>
                     <p className="text-gray-600">{selectedInstructor.topCourseStudents.toLocaleString()} étudiants inscrits</p>
                   </div>
-                  <button
-  onClick={() => window.location.href = `/cours/${selectedInstructor.courses[0].slug}`}
-  className="px-6 py-2 text-white transition-colors bg-blue-600 rounded-lg hover:bg-blue-700"
->
-  Voir les cours
-</button>
+                  <a href="instructorDetail" 
+    className="px-6 py-2 text-white transition-colors bg-blue-600 rounded-lg hover:bg-blue-700">voir les cours</a>
 
                 </div>
               </div>
@@ -434,13 +430,9 @@ const ExpertInstructors = () => {
                           <span className="px-2 py-1 text-xs bg-gray-100 rounded">{course.level}</span>
                         </div>
                       </div>
-                     <button
-  onClick={() => window.location.href = `/cours/${course.slug}`}
-  className="font-medium text-blue-600 hover:text-blue-700"
->
-  Voir →
-</button>
-
+                     <button  >
+                      <a href=""> Voir →</a>
+                  </button>
                     </div>
                   ))}
                 </div>

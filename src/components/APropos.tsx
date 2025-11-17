@@ -3,6 +3,7 @@ import beni from "../image/beni.jpeg";
 import didier from "../image/didier.jpeg";
 import lucie from "../image/lucie.jpeg";
 import glody from "../image/glody.jpeg";
+
 import {
   Target,
   Eye,
@@ -151,8 +152,7 @@ const APropos = () => {
 
             <div className="relative">
               <img
-                src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=600"
-                alt="Équipe de travail"
+                src="../image/glody.jpeg"
                 className="object-cover w-full shadow-xl h-96 rounded-2xl"
               />
               <div className="absolute p-6 text-white bg-blue-600 shadow-lg -bottom-6 -left-6 rounded-xl">
@@ -219,7 +219,7 @@ const APropos = () => {
               const IconComponent = achievement.icon;
               return (
                 <div key={index} className="text-center">
-                  <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-white bg-opacity-10 rounded-full">
+                  <div className="flex items-center justify-center w-16 h-16 mx-auto mb-4 bg-white rounded-full bg-opacity-10">
                     <IconComponent className="w-8 h-8 text-white" />
                   </div>
                   <div className="mb-2 text-4xl font-bold text-white">
@@ -284,7 +284,7 @@ const APropos = () => {
       {/* ✅ Modal de contact */}
       {showContactModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-          <div className="relative w-full max-w-lg p-8 bg-white rounded-2xl shadow-xl">
+          <div className="relative w-full max-w-lg p-8 bg-white shadow-xl rounded-2xl">
             <button
               onClick={() => setShowContactModal(false)}
               className="absolute text-gray-500 top-4 right-4 hover:text-gray-700"
